@@ -1,8 +1,9 @@
 "use client";
 import { useAuth } from "@/Store";
 import { Typography, Button } from "@mui/material";
+import withAuth from "@/hoc/withAuth";
 
-export default function HomePage() {
+function HomePage() {
   const { user, logout } = useAuth();
 
   return (
@@ -16,3 +17,5 @@ export default function HomePage() {
     </main>
   );
 }
+
+export default withAuth(HomePage);

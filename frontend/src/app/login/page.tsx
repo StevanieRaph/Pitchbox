@@ -3,6 +3,7 @@ import { useAuth } from "@/Store";
 import { useState } from "react";
 import { TextField, Button, Box, Typography, Container } from "@mui/material";
 import { useRouter } from "next/navigation";
+import Input from "@/components/ui/Input";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -16,7 +17,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
       await login(email, password);
-      router.push("/"); // redirection vers la page d'accueil
+      router.push("/");
     } catch (err) {
       alert("Erreur d'authentification");
     } finally {
@@ -28,19 +29,15 @@ export default function LoginPage() {
     <Container maxWidth="sm" sx={{ mt: 12 }}>
       <Typography variant="h4" mb={3}>Connexion</Typography>
       <Box component="form" onSubmit={handleLogin}>
-        <TextField
+        <Input
           label="Email"
           type="email"
-          fullWidth
-          margin="normal"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <TextField
+        <Input
           label="Mot de passe"
           type="password"
-          fullWidth
-          margin="normal"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
